@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Test</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, inicial-scale=1.0" />
+  </head>
+  <body>
+    <form
+      action="#"
+      method="post"
+      th:action="@{/myForm/submit}"
+      th:object="${formInfo}"
+    >
+    <div th:classappend="${#fields.hasErrors('date1')} ? 'cssError'">
+      <label
+        >Fecha 1: <input type="date" id="date1" th:field="*{date1}"/></label>
+        <span style="color: red;" th:if="${#fields.hasErrors('date1')}" th:error="*{date1}" class="cssError"></span>
+    </div>
+    <div th:classappend="${#fields.hasErrors('date2')} ? 'cssError'">
+      <label>Fecha 2: <input type="date" id="date2" th:field="*{date2}" /></label>
+      <span style="color: red;" th:if="${#fields.hasErrors('date2')}" th:error="*{date2}" class="cssError"></span>
+    </div>
+    <br>
+  <button type="submit" name="action" value="CONTAR">CONTAR</button> <br>
+  <button type="submit" name="action" value="BISIESTOS">BISIESTOS</button> <br>
+  <button type="submit" name="action" value="ENERO">ENERO</button> <br>
+    </form>
+  </body>
+</html>
